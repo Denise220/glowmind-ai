@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlowMind AI — Career Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FDFAF4;
+  --warm-white: #F8F2E2;
+  --tan: #EDE0C4;
+  --tan-light: #F5EDD8;
+  --gold-light: #D4B483;
+  --gold: #B8922F;
+  --gold-bright: #D4A843;
+  --brown-light: #8B6635;
+  --brown: #6B4A1E;
+  --brown-dark: #4A3209;
+  --brown-deep: #2C1A06;
+  --text-dark: #1C0F00;
+  --text-body: #4A3420;
+  --text-muted: #8B7355;
+  --border: rgba(139,101,52,0.15);
+  --border-strong: rgba(139,101,52,0.28);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-body);line-height:1.6;overflow-x:hidden;}
+
+/* ─── NAVBAR ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.1rem 6%;display:flex;align-items:center;justify-content:space-between;background:rgba(253,250,244,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:all .3s;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-mark{width:38px;height:38px;background:linear-gradient(135deg,var(--gold-bright),var(--brown));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;}
+.logo-name{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown-dark);font-weight:700;}
+.logo-name span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:2.2rem;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--text-muted);font-size:.88rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--brown);}
+.btn-nav{background:var(--brown-dark);color:#fff;border:none;padding:.6rem 1.4rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;transition:all .2s;}
+.btn-nav:hover{background:var(--brown);transform:translateY(-1px);}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:7rem 6% 4rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80');background-size:cover;background-position:center 30%;opacity:.07;}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(circle at 12% 55%, rgba(184,146,47,.13) 0%,transparent 58%),radial-gradient(circle at 88% 25%, rgba(107,74,30,.09) 0%,transparent 52%);}
+.hero-content{position:relative;z-index:2;max-width:640px;}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:var(--tan);border:1px solid var(--gold-light);padding:6px 16px;border-radius:50px;font-size:.78rem;color:var(--brown);margin-bottom:2rem;font-weight:600;letter-spacing:.04em;}
+.badge-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:pulse 2.2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.45;transform:scale(.8);}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.2vw,4.4rem);color:var(--brown-deep);line-height:1.1;margin-bottom:1.5rem;font-weight:700;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:1.1rem;color:var(--text-muted);max-width:500px;margin-bottom:2.5rem;font-weight:300;line-height:1.8;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+.btn-primary{background:var(--brown-dark);color:#fff;border:none;padding:.9rem 2rem;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{background:var(--brown);transform:translateY(-2px);box-shadow:0 10px 30px rgba(107,74,30,.28);}
+.btn-ghost{background:transparent;color:var(--brown);border:1.5px solid var(--gold-light);padding:.88rem 1.9rem;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+.btn-ghost:hover{background:var(--tan);}
+.hero-visual{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:44%;max-width:560px;}
+.float-card{background:#fff;border-radius:22px;padding:2rem;box-shadow:0 32px 80px rgba(107,74,30,.14);border:1px solid var(--border);animation:float 7s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.fc-user{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;}
+.fc-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;}
+.fc-name{font-weight:600;color:var(--brown-dark);font-size:.92rem;}
+.fc-role{font-size:.75rem;color:var(--text-muted);}
+.fc-tag{margin-left:auto;background:var(--tan);color:var(--brown);font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:50px;white-space:nowrap;}
+.fc-plan{background:var(--tan-light);border-radius:12px;padding:1.2rem;margin-bottom:1rem;}
+.fc-plan-label{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.6rem;}
+.fc-step{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--text-body);margin-bottom:6px;}
+.fc-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;color:#fff;flex-shrink:0;}
+.fc-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fc-metric{border-radius:10px;padding:.7rem 1rem;text-align:center;}
+.fc-metric-val{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;line-height:1;}
+.fc-metric-lbl{font-size:.7rem;opacity:.7;margin-top:2px;}
+
+/* ─── STATS BAR ─── */
+.stats-bar{background:var(--brown-dark);padding:1.25rem 6%;display:flex;justify-content:center;gap:4rem;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.65rem;color:var(--gold-light);font-weight:700;display:block;}
+.stat-lbl{font-size:.72rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.09em;}
+
+/* ─── SECTION COMMONS ─── */
+section{padding:6rem 6%;}
+.sec-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-weight:700;margin-bottom:.6rem;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.4vw,2.75rem);color:var(--brown-deep);line-height:1.18;margin-bottom:.9rem;}
+.sec-sub{font-size:1rem;color:var(--text-muted);max-width:540px;font-weight:300;line-height:1.75;}
+.inner{max-width:1150px;margin:0 auto;}
+
+/* ─── CAREER BUILDER ─── */
+#builder{background:var(--warm-white);}
+.builder-wrap{max-width:920px;margin:0 auto;}
+.builder-head{text-align:center;margin-bottom:3rem;}
+.builder-head .sec-sub{margin:0 auto;}
+.builder-card{background:#fff;border-radius:26px;padding:3rem;border:1px solid var(--border);box-shadow:0 24px 64px rgba(107,74,30,.08);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;}
+.form-group{display:flex;flex-direction:column;gap:7px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:.78rem;font-weight:700;color:var(--brown-dark);text-transform:uppercase;letter-spacing:.07em;}
+.form-select,.form-input{padding:.85rem 1.1rem;border:1.5px solid var(--border-strong);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--text-dark);background:var(--cream);transition:all .2s;outline:none;-webkit-appearance:none;appearance:none;}
+.form-select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238B6635' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;}
+.form-select:focus,.form-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,146,47,.14);}
+.form-input::placeholder{color:rgba(139,101,52,.45);}
+.btn-generate{width:100%;padding:1.1rem;background:linear-gradient(135deg,var(--brown-dark) 0%,var(--brown) 100%);color:#fff;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:600;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:.25rem;letter-spacing:.01em;}
+.btn-generate:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(74,50,9,.32);}
+.btn-generate:disabled{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* ─── RESULTS ─── */
+.results-wrap{margin-top:2.5rem;display:none;}
+.results-wrap.open{display:block;}
+.result-hd{display:flex;align-items:center;gap:14px;margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border);}
+.result-icon{width:46px;height:46px;background:var(--tan);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.result-career{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--brown-deep);}
+.result-meta{font-size:.82rem;color:var(--text-muted);}
+.result-actions{margin-left:auto;display:flex;gap:.5rem;}
+.btn-small{background:var(--tan);border:none;color:var(--brown);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;transition:all .2s;}
+.btn-small:hover{background:var(--gold-light);color:#fff;}
+.loading-box{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;gap:1rem;}
+.spinner{width:40px;height:40px;border:3px solid var(--tan);border-top-color:var(--gold);border-radius:50%;animation:spin .75s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.load-tip{font-size:.88rem;color:var(--text-muted);}
+.md-content{font-size:.93rem;color:var(--text-body);line-height:1.78;}
+.md-content h2{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--brown-dark);margin:1.75rem 0 .65rem;padding-bottom:.35rem;border-bottom:2px solid var(--tan);}
+.md-content h2:first-child{margin-top:0;}
+.md-content h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--brown-light);margin:1.1rem 0 .4rem;font-weight:600;}
+.md-content ul,.md-content ol{padding-left:1.4rem;margin:.4rem 0;}
+.md-content li{margin-bottom:.35rem;}
+.md-content p{margin-bottom:.7rem;}
+.md-content strong{color:var(--brown);font-weight:600;}
+
+/* ─── HOW IT WORKS ─── */
+#how{background:#fff;}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.75rem;margin-top:3.5rem;}
+.step-card{padding:2rem;border-radius:18px;background:var(--cream);border:1px solid var(--border);transition:all .3s;position:relative;overflow:hidden;}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--brown-light));opacity:0;transition:opacity .3s;}
+.step-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(107,74,30,.1);border-color:var(--gold-light);}
+.step-card:hover::before{opacity:1;}
+.step-num{font-family:'Playfair Display',serif;font-size:3.8rem;color:var(--tan);font-weight:700;line-height:1;margin-bottom:.75rem;}
+.step-emoji{font-size:1.75rem;margin-bottom:.75rem;display:block;}
+.step-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--brown-dark);margin-bottom:.45rem;}
+.step-desc{font-size:.87rem;color:var(--text-muted);line-height:1.65;}
+
+/* ─── CAREER CATEGORIES ─── */
+#categories{background:var(--warm-white);}
+.cat-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.5rem;}
+.career-card{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--border);transition:all .3s;cursor:pointer;}
+.career-card:hover{transform:translateY(-7px);box-shadow:0 28px 65px rgba(107,74,30,.14);}
+.career-card img{width:100%;height:175px;object-fit:cover;display:block;transition:transform .45s;}
+.career-card:hover img{transform:scale(1.05);}
+.career-info{padding:1.2rem 1.4rem;}
+.career-tag{display:inline-block;background:var(--tan);color:var(--brown);font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.45rem;}
+.career-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--brown-deep);margin-bottom:.25rem;}
+.career-meta{font-size:.8rem;color:var(--text-muted);}
+.career-cta{display:flex;align-items:center;justify-content:space-between;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border);}
+.career-cta-txt{font-size:.78rem;color:var(--gold);font-weight:600;}
+.career-arrow{color:var(--gold);font-size:.9rem;}
+
+/* ─── FEATURES ─── */
+#features{background:#fff;}
+.features-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.feat-img-wrap{position:relative;border-radius:24px;overflow:visible;}
+.feat-img{width:100%;height:490px;object-fit:cover;border-radius:24px;display:block;}
+.feat-badge{position:absolute;bottom:2.2rem;right:-2rem;background:#fff;border-radius:16px;padding:1.1rem 1.4rem;box-shadow:0 18px 48px rgba(107,74,30,.18);border:1px solid var(--border);min-width:160px;}
+.feat-badge-num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown-dark);font-weight:700;line-height:1;}
+.feat-badge-lbl{font-size:.75rem;color:var(--text-muted);margin-top:3px;}
+.feat-badge-sub{font-size:.7rem;color:var(--text-muted);margin-top:1px;}
+.features-list{display:flex;flex-direction:column;gap:1.75rem;}
+.feat-item{display:flex;gap:1.2rem;align-items:flex-start;}
+.feat-icon{width:50px;height:50px;border-radius:14px;background:var(--tan);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.feat-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--brown-dark);margin-bottom:.3rem;}
+.feat-desc{font-size:.86rem;color:var(--text-muted);line-height:1.65;}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials{background:var(--warm-white);}
+.testi-head{text-align:center;margin-bottom:3.5rem;}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.testi-card{background:#fff;border-radius:20px;padding:2rem;border:1px solid var(--border);transition:all .3s;}
+.testi-card:hover{box-shadow:0 18px 50px rgba(107,74,30,.09);border-color:var(--gold-light);}
+.stars{color:var(--gold);font-size:.88rem;letter-spacing:2px;margin-bottom:1rem;}
+.testi-text{font-size:.93rem;color:var(--text-body);line-height:1.72;font-style:italic;margin-bottom:1.5rem;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;}
+.testi-name{font-weight:600;font-size:.88rem;color:var(--brown-dark);}
+.testi-role{font-size:.76rem;color:var(--text-muted);}
+
+/* ─── PRICING ─── */
+#pricing{background:#fff;}
+.pricing-head{text-align:center;margin-bottom:3.5rem;}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:2rem;max-width:800px;margin:0 auto;}
+.price-card{background:var(--cream);border-radius:24px;padding:2.5rem;border:1px solid var(--border);transition:all .3s;position:relative;}
+.price-card.popular{background:var(--brown-dark);border-color:transparent;}
+.pop-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold-bright);color:#fff;font-size:.7rem;font-weight:700;padding:4px 18px;border-radius:50px;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;}
+.plan-tier{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:.5rem;font-weight:600;}
+.popular .plan-tier{color:rgba(255,255,255,.5);}
+.plan-price{font-family:'Playfair Display',serif;font-size:3rem;color:var(--brown-deep);font-weight:700;line-height:1;margin-bottom:.2rem;}
+.popular .plan-price{color:var(--gold-light);}
+.plan-period{font-size:.82rem;color:var(--text-muted);margin-bottom:2rem;}
+.popular .plan-period{color:rgba(255,255,255,.45);}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin-bottom:2rem;}
+.plan-feats li{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--text-body);}
+.popular .plan-feats li{color:rgba(255,255,255,.82);}
+.plan-feats li::before{content:'✓';width:21px;height:21px;background:var(--tan);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;color:var(--brown);flex-shrink:0;font-weight:700;}
+.popular .plan-feats li::before{background:rgba(255,255,255,.15);color:var(--gold-light);}
+.btn-plan{width:100%;padding:.88rem;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .2s;border:none;}
+.btn-plan-outline{background:transparent;border:1.5px solid var(--border-strong)!important;color:var(--brown);}
+.btn-plan-outline:hover{background:var(--tan);}
+.btn-plan-gold{background:var(--gold-bright);color:#fff;}
+.btn-plan-gold:hover{background:var(--gold);transform:translateY(-1px);}
+
+/* ─── CTA ─── */
+.cta{background:var(--brown-dark);text-align:center;padding:6rem 6%;}
+.cta .sec-label{color:var(--gold-light);}
+.cta .sec-title{color:#fff;}
+.cta-sub{color:rgba(255,255,255,.6);max-width:480px;margin:.75rem auto 2.5rem;font-size:.98rem;}
+.cta-img-strip{display:flex;justify-content:center;gap:-12px;margin-bottom:2rem;}
+.strip-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--brown-dark);margin-left:-12px;}
+.strip-avatar:first-child{margin-left:0;}
+.strip-count{background:var(--gold-bright);color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;margin-left:-12px;border:2px solid var(--brown-dark);}
+
+/* ─── FOOTER ─── */
+footer{background:var(--brown-deep);padding:4rem 6% 2rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand p{font-size:.84rem;line-height:1.7;max-width:270px;margin-top:1rem;color:rgba(255,255,255,.5);}
+.footer-col-title{font-family:'Playfair Display',serif;font-size:.92rem;color:#fff;margin-bottom:1rem;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.footer-links a{text-decoration:none;color:rgba(255,255,255,.45);font-size:.84rem;transition:color .2s;}
+.footer-links a:hover{color:var(--gold-light);}
+.footer-bottom{padding-top:1.75rem;border-top:1px solid rgba(255,255,255,.09);display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:rgba(255,255,255,.35);flex-wrap:wrap;gap:1rem;}
+.footer-bottom a{color:rgba(255,255,255,.35);text-decoration:none;}
+.footer-bottom a:hover{color:var(--gold-light);}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.up{opacity:1;transform:none;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  .hero-visual{display:none;}
+  .hero-content{max-width:100%;}
+  .features-layout{grid-template-columns:1fr;}
+  .feat-badge{right:1rem;bottom:1rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+}
+@media(max-width:640px){
+  .form-grid{grid-template-columns:1fr;}
+  .stats-bar{gap:1.8rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:2.5rem;}
+  section{padding:4rem 5%;}
+  .builder-card{padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">G</div>
+    <span class="logo-name">Glow<span>Mind</span> AI</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#categories">Careers</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <button class="btn-nav" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">Build My Roadmap →</button>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span>AI-Powered Career Intelligence</div>
+    <h1>Build Your<br><em>Dream Career</em><br>With AI Precision</h1>
+    <p class="hero-sub">Stop guessing. Get a personalized, step-by-step career roadmap built by AI — tailored to your goals, your experience level, and your exact industry.</p>
+    <div class="hero-btns">
+      <a href="#builder" class="btn-primary">Generate My Roadmap &rarr;</a>
+      <a href="#how" class="btn-ghost">See How It Works</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="float-card">
+      <div class="fc-user">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" class="fc-avatar" alt="">
+        <div>
+          <div class="fc-name">James K.</div>
+          <div class="fc-role">Pivoting to UX Design</div>
+        </div>
+        <div class="fc-tag">Roadmap Ready ✓</div>
+      </div>
+      <div class="fc-plan">
+        <div class="fc-plan-label">Your 30-Day Starter Plan</div>
+        <div class="fc-step"><span class="fc-num" style="background:var(--gold);">1</span> Master Figma fundamentals & UI basics</div>
+        <div class="fc-step"><span class="fc-num" style="background:var(--brown-light);">2</span> Build 3 case study portfolio projects</div>
+        <div class="fc-step"><span class="fc-num" style="background:var(--tan);color:var(--brown);">3</span> Apply to internships + freelance gigs</div>
+      </div>
+      <div class="fc-metrics">
+        <div class="fc-metric" style="background:var(--brown-dark);">
+          <div class="fc-metric-val" style="color:var(--gold-light);">87%</div>
+          <div class="fc-metric-lbl" style="color:rgba(255,255,255,.55);">Completion rate</div>
+        </div>
+        <div class="fc-metric" style="background:var(--tan);">
+          <div class="fc-metric-val" style="color:var(--brown-dark);">30d</div>
+          <div class="fc-metric-lbl" style="color:var(--brown-light);">To first milestone</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STATS BAR ═══════════ -->
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num">12,400+</span><span class="stat-lbl">Roadmaps Generated</span></div>
+  <div class="stat"><span class="stat-num">80+</span><span class="stat-lbl">Career Paths</span></div>
+  <div class="stat"><span class="stat-num">94%</span><span class="stat-lbl">User Satisfaction</span></div>
+  <div class="stat"><span class="stat-num">30 Days</span><span class="stat-lbl">To First Milestone</span></div>
+</div>
+
+<!-- ═══════════ CAREER BUILDER TOOL ═══════════ -->
+<section id="builder">
+  <div class="builder-wrap">
+    <div class="builder-head reveal">
+      <div class="sec-label">The Tool</div>
+      <h2 class="sec-title">Generate Your Career Roadmap</h2>
+      <p class="sec-sub">Enter your dream career and our AI will build a comprehensive, field-specific roadmap in seconds.</p>
+    </div>
+
+    <div class="builder-card reveal">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Career Field</label>
+          <select class="form-select" id="careerCategory">
+            <option value="">Choose a field...</option>
+            <option value="Technology & Engineering">Technology &amp; Engineering</option>
+            <option value="Creative & Design">Creative &amp; Design</option>
+            <option value="Business & Finance">Business &amp; Finance</option>
+            <option value="Healthcare & Medicine">Healthcare &amp; Medicine</option>
+            <option value="Marketing & Communications">Marketing &amp; Communications</option>
+            <option value="Education & Training">Education &amp; Training</option>
+            <option value="Legal & Law">Legal &amp; Law</option>
+            <option value="Culinary & Hospitality">Culinary &amp; Hospitality</option>
+            <option value="Skilled Trades">Skilled Trades</option>
+            <option value="Media & Entertainment">Media &amp; Entertainment</option>
+            <option value="Real Estate">Real Estate</option>
+            <option value="Social Work & Nonprofit">Social Work &amp; Nonprofit</option>
+            <option value="Science & Research">Science &amp; Research</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Experience Level</label>
+          <select class="form-select" id="expLevel">
+            <option value="a complete beginner with no prior experience">Complete Beginner (No experience)</option>
+            <option value="a beginner with some basic knowledge">Beginner (Some knowledge)</option>
+            <option value="an intermediate professional with 1-2 years of experience">Intermediate (1–2 years)</option>
+            <option value="a career changer switching from a different field">Career Changer (Switching fields)</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Your Dream Career</label>
+          <input type="text" class="form-input" id="careerInput" placeholder="e.g. UX Designer, Data Scientist, Digital Marketer, Chef, Real Estate Agent…">
+        </div>
+      </div>
+
+      <button class="btn-generate" id="genBtn" onclick="generateRoadmap()">
+        <span id="genBtnTxt">✨ Generate My Career Roadmap</span>
+      </button>
+
+      <!-- RESULTS AREA -->
+      <div class="results-wrap" id="resultsWrap">
+        <div class="loading-box" id="loadingBox">
+          <div class="spinner"></div>
+          <p class="load-tip" id="loadTip">Analyzing your career path…</p>
+        </div>
+        <div id="resultBody" style="display:none;">
+          <div class="result-hd">
+            <div class="result-icon">🎯</div>
+            <div>
+              <div class="result-career" id="resultTitle">Your Roadmap</div>
+              <div class="result-meta" id="resultMeta">Personalized by GlowMind AI</div>
+            </div>
+            <div class="result-actions">
+              <button class="btn-small" onclick="window.print()">⬇ Save PDF</button>
+              <button class="btn-small" onclick="copyRoadmap()">⎘ Copy</button>
+            </div>
+          </div>
+          <div class="md-content" id="mdContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HOW IT WORKS ═══════════ -->
+<section id="how">
+  <div class="inner">
+    <div class="reveal">
+      <div class="sec-label">The Process</div>
+      <h2 class="sec-title">Simple. Fast. Powerful.</h2>
+      <p class="sec-sub">Get a professional career roadmap in under 30 seconds. No account required to start.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <span class="step-emoji">🎯</span>
+        <div class="step-num">01</div>
+        <div class="step-title">Choose Your Career</div>
+        <p class="step-desc">Select your career field and current experience level. This lets our AI tailor every recommendation specifically to where you are now.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-emoji">🧠</span>
+        <div class="step-num">02</div>
+        <div class="step-title">AI Builds Your Plan</div>
+        <p class="step-desc">Our advanced AI analyzes your chosen career and creates a detailed, field-specific roadmap using real tools, certifications, and strategies.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-emoji">📋</span>
+        <div class="step-num">03</div>
+        <div class="step-title">Follow Your Roadmap</div>
+        <p class="step-desc">Execute your personalized 30-day action plan step by step. Build your portfolio and gain the skills employers and clients actually want.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-emoji">🚀</span>
+        <div class="step-num">04</div>
+        <div class="step-title">Land the Job or Client</div>
+        <p class="step-desc">Use our specific job-landing strategies tailored to your field. Upgrade to Pro to track progress and get updated plans as you level up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CAREER CATEGORIES ═══════════ -->
+<section id="categories">
+  <div class="inner">
+    <div class="cat-header reveal">
+      <div>
+        <div class="sec-label">Explore Paths</div>
+        <h2 class="sec-title">Any Career. Any Industry.</h2>
+        <p class="sec-sub">From tech to culinary arts — our AI delivers field-specific roadmaps for 80+ career paths.</p>
+      </div>
+    </div>
+    <div class="cat-grid">
+
+      <div class="career-card reveal" onclick="fillCareer('UX Designer','Creative & Design')">
+        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=200&fit=crop" alt="UX Design">
+        <div class="career-info">
+          <span class="career-tag">Creative</span>
+          <div class="career-name">UX Designer</div>
+          <div class="career-meta">Avg. $85K/yr &middot; High demand</div>
+          <div class="career-cta"><span class="career-cta-txt">Generate roadmap</span><span class="career-arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="career-card reveal" onclick="fillCareer('Data Scientist','Technology & Engineering')">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=200&fit=crop" alt="Data Science">
+        <div class="career-info">
+          <span class="career-tag">Technology</span>
+          <div class="career-name">Data Scientist</div>
+          <div class="career-meta">Avg. $105K/yr &middot; Fastest growing</div>
+          <div class="career-cta"><span class="career-cta-txt">Generate roadmap</span><span class="career-arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="career-card reveal" onclick="fillCareer('Digital Marketer','Marketing & Communications')">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=200&fit=crop" alt="Digital Marketing">
+        <div class="career-info">
+          <span class="career-tag">Marketing</span>
+          <div class="career-name">Digital Marketer</div>
+          <div class="career-meta">Avg. $65K/yr &middot; Remote-friendly</div>
+          <div class="career-cta"><span class="career-cta-txt">Generate roadmap</span><span class="career-arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="career-card reveal" onclick="fillCareer('Registered Nurse','Healthcare & Medicine')">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&h=200&fit=crop" alt="Healthcare">
+        <div class="career-info">
+          <span class="career-tag">Healthcare</span>
+          <div class="career-name">Registered Nurse</div>
+          <div class="career-meta">Avg. $77K/yr &middot; Always in demand</div>
+          <div class="career-cta"><span class="career-cta-txt">Generate roadmap</span><span class="career-arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="career-card reveal" onclick="fillCareer('Full-Stack Developer','Technology & Engineering')">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&h=200&fit=crop" alt="Web Development">
+        <div class="career-info">
+          <span class="career-tag">Technology</span>
+          <div class="career-name">Full-Stack Developer</div>
+          <div class="career-meta">Avg. $98K/yr &middot; Top freelance income</div>
+          <div class="career-cta"><span class="career-cta-txt">Generate roadmap</span><span class="career-arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="career-card reveal" onclick="fillCareer('Executive Chef','Culinary & Hospitality')">
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=500&h=200&fit=crop" alt="Chef">
+        <div class="career-info">
+          <span class="career-tag">Culinary</span>
+          <div class="career-name">Executive Chef</div>
+          <div class="career-meta">Avg. $68K/yr &middot; Creative career</div>
+          <div class="career-cta"><span class="career-cta-txt">Generate roadmap</span><span class="career-arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="career-card reveal" onclick="fillCareer('Real Estate Agent','Real Estate')">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&h=200&fit=crop" alt="Real Estate">
+        <div class="career-info">
+          <span class="career-tag">Real Estate</span>
+          <div class="career-name">Real Estate Agent</div>
+          <div class="career-meta">Avg. $74K/yr &middot; Unlimited upside</div>
+          <div class="career-cta"><span class="career-cta-txt">Generate roadmap</span><span class="career-arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="career-card reveal" onclick="fillCareer('Graphic Designer','Creative & Design')">
+        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=500&h=200&fit=crop" alt="Graphic Design">
+        <div class="career-info">
+          <span class="career-tag">Creative</span>
+          <div class="career-name">Graphic Designer</div>
+          <div class="career-meta">Avg. $55K/yr &middot; High freelance demand</div>
+          <div class="career-cta"><span class="career-cta-txt">Generate roadmap</span><span class="career-arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="career-card reveal" onclick="fillCareer('Financial Analyst','Business & Finance')">
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=500&h=200&fit=crop" alt="Finance">
+        <div class="career-info">
+          <span class="career-tag">Business</span>
+          <div class="career-name">Financial Analyst</div>
+          <div class="career-meta">Avg. $83K/yr &middot; Stable growth</div>
+          <div class="career-cta"><span class="career-cta-txt">Generate roadmap</span><span class="career-arrow">→</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FEATURES ═══════════ -->
+<section id="features">
+  <div class="inner">
+    <div class="features-layout">
+      <div class="feat-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=650&h=500&fit=crop" alt="Professional" class="feat-img">
+        <div class="feat-badge">
+          <div style="font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;">AI Accuracy Score</div>
+          <div class="feat-badge-num">98.2%</div>
+          <div class="feat-badge-lbl">Field-specific relevance</div>
+          <div class="feat-badge-sub">vs 61% for generic tools</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="sec-label">Why GlowMind</div>
+        <h2 class="sec-title">Built Different,<br>For Better Results</h2>
+        <p class="sec-sub" style="margin-bottom:2.5rem;">Our AI doesn't guess. It detects your exact career, adapts to your industry, and delivers roadmaps that work in the real world.</p>
+        <div class="features-list">
+          <div class="feat-item">
+            <div class="feat-icon">🧠</div>
+            <div>
+              <div class="feat-title">Adaptive AI Intelligence</div>
+              <p class="feat-desc">Our AI detects your career category automatically and adjusts tools, timelines, and advice specific to your field — not a generic template.</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">🗺</div>
+            <div>
+              <div class="feat-title">Field-Specific Roadmaps</div>
+              <p class="feat-desc">A chef's roadmap looks nothing like a developer's. We surface the real tools, certifications, and platforms professionals in your industry actually use.</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">⚡</div>
+            <div>
+              <div class="feat-title">Instant Results, Zero Fluff</div>
+              <p class="feat-desc">Get your complete, actionable career roadmap in under 30 seconds. No account required to start — just enter your goal and go.</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">📥</div>
+            <div>
+              <div class="feat-title">Save, Download &amp; Track</div>
+              <p class="feat-desc">Pro users can download their roadmap as a PDF, revisit it anytime, and track milestone completion as they progress.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section id="testimonials">
+  <div class="inner">
+    <div class="testi-head reveal">
+      <div class="sec-label">Success Stories</div>
+      <h2 class="sec-title">Real People. Real Results.</h2>
+      <p class="sec-sub" style="margin:0 auto;">Join thousands who used GlowMind to launch their careers.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I went from zero coding knowledge to landing my first freelance client in 6 weeks. GlowMind's roadmap was shockingly specific and actually worked."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face" class="testi-avatar" alt="">
+          <div>
+            <div class="testi-name">Sofia Mendes</div>
+            <div class="testi-role">Now a Freelance Web Developer</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I was overwhelmed trying to pivot into data science. GlowMind gave me a clear week-by-week plan that made the whole thing manageable. Total game changer."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" class="testi-avatar" alt="">
+          <div>
+            <div class="testi-name">Marcus Thompson</div>
+            <div class="testi-role">Career Changer → Junior Data Analyst</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"As a fresh grad, I had no idea where to start in digital marketing. GlowMind built me a plan that matched real industry expectations. Got my first role in 8 weeks."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" class="testi-avatar" alt="">
+          <div>
+            <div class="testi-name">Aisha Nakamura</div>
+            <div class="testi-role">Marketing Graduate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRICING ═══════════ -->
+<section id="pricing">
+  <div class="inner">
+    <div class="pricing-head reveal">
+      <div class="sec-label">Pricing</div>
+      <h2 class="sec-title">Start Free. Grow With Us.</h2>
+      <p class="sec-sub" style="margin:0 auto;">No credit card required. Upgrade anytime.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="plan-tier">Free Plan</div>
+        <div class="plan-price">$0</div>
+        <div class="plan-period">forever free</div>
+        <ul class="plan-feats">
+          <li>1 roadmap per day</li>
+          <li>All 80+ career categories</li>
+          <li>30-day action plan</li>
+          <li>Skills &amp; tools list</li>
+          <li>Portfolio ideas</li>
+        </ul>
+        <button class="btn-plan btn-plan-outline" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">Get Started Free</button>
+      </div>
+      <div class="price-card popular reveal">
+        <div class="pop-badge">Most Popular</div>
+        <div class="plan-tier">Pro Plan</div>
+        <div class="plan-price">$10</div>
+        <div class="plan-period">per month &mdash; cancel anytime</div>
+        <ul class="plan-feats">
+          <li>Unlimited roadmaps</li>
+          <li>Download as PDF</li>
+          <li>Progress tracking</li>
+          <li>Priority AI generation</li>
+          <li>Personalized milestones</li>
+          <li>Email roadmap to yourself</li>
+          <li>Early access to new features</li>
+        </ul>
+        <button class="btn-plan btn-plan-gold">Start 7-Day Free Trial</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="cta">
+  <div class="reveal">
+    <div class="cta-img-strip">
+      <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face" class="strip-avatar" alt="">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" class="strip-avatar" alt="">
+      <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" class="strip-avatar" alt="">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" class="strip-avatar" alt="">
+      <div class="strip-count">12K+</div>
+    </div>
+    <div class="sec-label">Get Started</div>
+    <h2 class="sec-title">Your Career Starts Today</h2>
+    <p class="cta-sub">Don't wait months to figure it out. Generate your personalized roadmap now — for free — and start moving in the right direction.</p>
+    <button class="btn-primary" style="margin:0 auto;" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">
+      Generate My Roadmap — Free &rarr;
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-mark">G</div>
+        <span class="logo-name" style="color:#fff;">Glow<span>Mind</span> AI</span>
+      </a>
+      <p>AI-powered career roadmaps for ambitious professionals and complete beginners alike. Build your future, one step at a time.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Product</div>
+      <ul class="footer-links">
+        <li><a href="#builder">Career Builder</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#categories">Career Library</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Resources</div>
+      <ul class="footer-links">
+        <li><a href="#">Career Blog</a></li>
+        <li><a href="#">Success Stories</a></li>
+        <li><a href="#">Free Templates</a></li>
+        <li><a href="#">Newsletter</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 GlowMind AI. All rights reserved.</span>
+    <span>Built with intelligence. Powered by AI.</span>
+  </div>
+</footer>
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+// ── SCROLL REVEAL ──
+const revEls = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('up'), i * 85);
+      revObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+revEls.forEach(el => revObs.observe(el));
+
+// ── FILL CAREER FROM CARD CLICK ──
+function fillCareer(career, category) {
+  document.getElementById('careerInput').value = career;
+  const sel = document.getElementById('careerCategory');
+  for (let opt of sel.options) {
+    if (opt.value === category) { sel.value = category; break; }
+  }
+  document.getElementById('builder').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => document.getElementById('careerInput').focus(), 700);
+}
+
+// ── MARKDOWN → HTML PARSER ──
+function md2html(text) {
+  return text
+    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/^\- (.+)$/gm, '<li>$1</li>')
+    .replace(/^\* (.+)$/gm, '<li>$1</li>')
+    .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>[^]*?<\/li>\n?)+/g, m => '<ul>' + m + '</ul>')
+    .split('\n\n')
+    .map(block => {
+      block = block.trim();
+      if (!block) return '';
+      if (/^<[hul]/.test(block)) return block;
+      return '<p>' + block + '</p>';
+    })
+    .join('');
+}
+
+// ── COPY ROADMAP ──
+function copyRoadmap() {
+  const txt = document.getElementById('mdContent').innerText;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = event.target;
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = '⎘ Copy', 2000);
+  });
+}
+
+// ── LOADING TIPS ──
+const tips = [
+  'Analyzing your career path…',
+  'Identifying key skills and tools…',
+  'Building your 30-day action plan…',
+  'Generating portfolio ideas…',
+  'Almost ready…'
+];
+let tipInterval;
+
+// ── GENERATE ROADMAP ──
+async function generateRoadmap() {
+  const career   = document.getElementById('careerInput').value.trim();
+  const category = document.getElementById('careerCategory').value;
+  const exp      = document.getElementById('expLevel').value;
+
+  if (!career) {
+    const inp = document.getElementById('careerInput');
+    inp.style.borderColor = 'var(--gold)';
+    inp.style.boxShadow = '0 0 0 3px rgba(184,146,47,.18)';
+    inp.focus();
+    return;
+  }
+
+  const btn        = document.getElementById('genBtn');
+  const btnTxt     = document.getElementById('genBtnTxt');
+  const wrap       = document.getElementById('resultsWrap');
+  const loadBox    = document.getElementById('loadingBox');
+  const resultBody = document.getElementById('resultBody');
+
+  btn.disabled = true;
+  btnTxt.textContent = '⏳ Building your roadmap…';
+  wrap.classList.add('open');
+  loadBox.style.display = 'flex';
+  resultBody.style.display = 'none';
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  // Cycle tips
+  let tipIdx = 0;
+  document.getElementById('loadTip').textContent = tips[0];
+  tipInterval = setInterval(() => {
+    tipIdx = (tipIdx + 1) % tips.length;
+    document.getElementById('loadTip').textContent = tips[tipIdx];
+  }, 2200);
+
+  const catLabel = category || 'General';
+
+  const prompt = `You are an expert career coach with deep knowledge across multiple industries.
+
+The user wants to become a: ${career}
+Career field/category: ${catLabel}
+Their current experience level: ${exp}
+
+Create a COMPREHENSIVE, HIGHLY SPECIFIC career roadmap. Be VERY specific to the "${career}" career path. Do NOT give generic advice — mention real tools, actual platforms, real certifications, and specific strategies used in this exact field.
+
+Structure your response with EXACTLY these 7 section headers (use ## for each header):
+
+## Career Overview
+What this role actually involves, typical day-to-day work, salary range, job outlook, and why it's a great career choice.
+
+## Step-by-Step Roadmap
+Clear progression from ${exp} to professional level. At least 4 clear stages with what to accomplish at each stage.
+
+## Essential Skills to Master
+List specific technical AND soft skills required for this exact career. Be granular and field-specific.
+
+## Tools, Platforms & Certifications
+Real software, tools, platforms, and certifications that professionals in the "${career}" role actually use day-to-day. Include both free and paid options.
+
+## Your 30-Day Starter Plan
+Break this into 4 weeks. Each week should have 3-5 specific, actionable daily/weekly tasks they can start immediately.
+
+## Portfolio & Experience Ideas
+7 specific portfolio projects or experience-building activities perfect for someone new to the "${career}" field.
+
+## How to Land Your First Job or Client
+Concrete strategies, specific job boards, networking tactics, freelance platforms, and tips to break into the "${career}" field as a ${exp}.
+
+Keep it encouraging, practical, and beginner-friendly. Use bullet points within each section.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    clearInterval(tipInterval);
+    const data = await res.json();
+    const text = data.content && data.content[0] ? data.content[0].text : 'Sorry, something went wrong. Please try again.';
+
+    document.getElementById('resultTitle').textContent = `${career} Career Roadmap`;
+    document.getElementById('resultMeta').textContent = `Personalized for a ${exp} in ${catLabel}`;
+    document.getElementById('mdContent').innerHTML = md2html(text);
+
+    loadBox.style.display = 'none';
+    resultBody.style.display = 'block';
+    resultBody.style.animation = 'none';
+    resultBody.offsetHeight;
+
+  } catch (err) {
+    clearInterval(tipInterval);
+    loadBox.innerHTML = '<p style="color:var(--text-muted);text-align:center;">Something went wrong. Please check your connection and try again.</p>';
+    console.error(err);
+  }
+
+  btn.disabled = false;
+  btnTxt.textContent = '✨ Generate My Career Roadmap';
+
+  // Reset input border
+  const inp = document.getElementById('careerInput');
+  inp.style.borderColor = '';
+  inp.style.boxShadow = '';
+}
+
+// ── ENTER KEY ──
+document.getElementById('careerInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') generateRoadmap();
+});
+document.getElementById('careerInput').addEventListener('input', function() {
+  this.style.borderColor = '';
+  this.style.boxShadow = '';
+});
+
+// ── NAV SHADOW ON SCROLL ──
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow =
+    window.scrollY > 30 ? '0 4px 24px rgba(107,74,30,.1)' : 'none';
+});
+</script>
+</body>
+</html>
